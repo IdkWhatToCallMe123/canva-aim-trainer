@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const gameInProgress = ref(false);
+const gameInProgress = ref(true);
 const score = ref(0);
 </script>
 

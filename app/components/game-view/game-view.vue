@@ -42,8 +42,12 @@ function onClick(e: PointerEvent) {
 
 const gameDone = ref(false);
 
-const { remaining, start: startCountdown } = useCountdown(5, {
-  onComplete() {
+const { time: remaining, start: startCountdown } = useTimeCounter({
+  countDown: true,
+  startAt: 5,
+  interval: 1000,
+  onUpdate: (t) => {
+    if (t !== 0) return;
     paintTarget();
     start();
   },
@@ -54,9 +58,8 @@ const { start, stop, time } = useTimeCounter({
   startAt: 30,
   interval: 1000,
   onUpdate: (t) => {
-    if (t === 0) {
-      gameInProgress.value = false;
-    }
+    if (t !== 0) return;
+    gameInProgress.value = false;
   },
 });
 </script>
